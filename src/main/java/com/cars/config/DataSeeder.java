@@ -3,7 +3,7 @@ package com.cars.config;
 import com.cars.model.*;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import java.time.LocalDate;
+
 import java.util.List;
 
 public class DataSeeder {
@@ -38,9 +38,9 @@ public class DataSeeder {
             session.persist(polA);
             session.persist(polB);
 
-            Accident accA = new Accident("accA", "Madrid", LocalDate.of(2020, 1, 1));
-            Accident accB = new Accident("accB", "Teruel", LocalDate.of(2021, 6, 15));
-            Accident accC = new Accident("accC", "Lugo", LocalDate.of(2022, 3, 10));
+            Accident accA = new Accident("accA", "Madrid");
+            Accident accB = new Accident("accB", "Teruel");
+            Accident accC = new Accident("accC", "Lugo");
             session.persist(accA);
             session.persist(accB);
             session.persist(accC);

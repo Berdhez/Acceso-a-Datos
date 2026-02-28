@@ -42,7 +42,7 @@ public class AccidentService {
     }
 
     private void executeInTransaction(TransactionAction action) {
-        Session session = HibernateUtil.getSessionFactory().openSession();
+        Session session = HibernateUtil.getSessionFactory().getCurrentSession();
         Transaction tx = session.beginTransaction();
         try {
             action.execute(session);
@@ -50,13 +50,11 @@ public class AccidentService {
         } catch (Exception e) {
             tx.rollback();
             throw e;
-        } finally {
-            session.close();
         }
     }
 
     private <T> T executeInTransactionWithResult(TransactionSupplier<T> supplier) {
-        Session session = HibernateUtil.getSessionFactory().openSession();
+        Session session = HibernateUtil.getSessionFactory().getCurrentSession();
         Transaction tx = session.beginTransaction();
         try {
             T result = supplier.get(session);
@@ -65,8 +63,6 @@ public class AccidentService {
         } catch (Exception e) {
             tx.rollback();
             throw e;
-        } finally {
-            session.close();
         }
     }
 

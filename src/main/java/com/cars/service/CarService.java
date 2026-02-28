@@ -49,8 +49,8 @@ public class CarService {
     }
 
     public List<Car> findCarsByAccidentLocationAndYear(String location, int year) {
-        return executeInTransactionWithResult(session ->
-                carRepository.findCarsByAccidentLocationAndYear(location, year));
+        return executeInTransactionWithResult(
+                session -> carRepository.findCarsByAccidentLocationAndYear(location, year));
     }
 
     public Optional<Person> findOwner(String driverId) {
@@ -58,7 +58,7 @@ public class CarService {
     }
 
     private void executeInTransaction(TransactionAction action) {
-        Session session = HibernateUtil.getSessionFactory().openSession();
+        Session session = HibernateUtil.getSessionFactory().getCurrentSession();
         Transaction tx = session.beginTransaction();
         try {
             action.execute(session);
@@ -66,13 +66,11 @@ public class CarService {
         } catch (Exception e) {
             tx.rollback();
             throw e;
-        } finally {
-            session.close();
         }
     }
 
     private <T> T executeInTransactionWithResult(TransactionSupplier<T> supplier) {
-        Session session = HibernateUtil.getSessionFactory().openSession();
+        Session session = HibernateUtil.getSessionFactory().getCurrentSession();
         Transaction tx = session.beginTransaction();
         try {
             T result = supplier.get(session);
@@ -81,8 +79,6 @@ public class CarService {
         } catch (Exception e) {
             tx.rollback();
             throw e;
-        } finally {
-            session.close();
         }
     }
 

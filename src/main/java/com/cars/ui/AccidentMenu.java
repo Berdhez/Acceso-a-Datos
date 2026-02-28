@@ -52,7 +52,7 @@ public class AccidentMenu {
         System.out.print("Fecha (YYYY-MM-DD): ");
         LocalDate date = LocalDate.parse(scanner.nextLine().trim());
 
-        accidentService.createAccident(new Accident(id, location, date));
+        accidentService.createAccident(new Accident(id, location));
         System.out.println("Accidente creado.");
     }
 
