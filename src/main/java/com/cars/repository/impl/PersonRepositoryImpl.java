@@ -38,10 +38,17 @@ public class PersonRepositoryImpl implements PersonRepository {
     public Optional<Person> findPersonWithMostCars() {
         Session session = HibernateUtil.getSessionFactory().getCurrentSession();
         Query<Person> query = session.createQuery(
-            "SELECT c.owner FROM Car c GROUP BY c.owner ORDER BY COUNT(c) DESC",
-            Person.class
-        );
+                "SELECT c.owner FROM Car c GROUP BY c.owner ORDER BY COUNT(c) DESC",
+                Person.class);
         query.setMaxResults(1);
         return query.uniqueResultOptional();
+    }
+
+    @Override
+    public List<Person> findAllWithCarsAndPolicies() {
+        Session session = HibernateUtil.getSessionFactory().getCurrentSession();
+        return session.createQuery(
+                "SELECT DISTINCT p FROM Person p LEFT JOIN FETCH p.cars c LEFT JOIN FETCH c.policy",
+                Person.class).list();
     }
 }

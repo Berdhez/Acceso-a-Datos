@@ -71,6 +71,13 @@ public class PersonMenu {
     }
 
     private void deletePerson() {
+        List<Person> deletable = personService.findDeletablePersons();
+        if (deletable.isEmpty()) {
+            System.out.println("No hay personas que se puedan borrar (todas tienen coches con póliza activa).");
+            return;
+        }
+        System.out.println("Personas que se pueden borrar:");
+        deletable.forEach(System.out::println);
         System.out.print("ID a borrar: ");
         String id = scanner.nextLine().trim();
         try {

@@ -46,6 +46,12 @@ public class PersonService {
         return executeInTransactionWithResult(session -> personRepository.findPersonWithMostCars());
     }
 
+    public List<Person> findDeletablePersons() {
+        return executeInTransactionWithResult(session -> personRepository.findAllWithCarsAndPolicies().stream()
+                .filter(p -> p.getCars().stream().noneMatch(c -> c.getPolicy() != null))
+                .toList());
+    }
+
     private void executeInTransaction(TransactionAction action) {
         Session session = HibernateUtil.getSessionFactory().getCurrentSession();
         Transaction tx = session.beginTransaction();
