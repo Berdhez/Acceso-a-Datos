@@ -59,14 +59,8 @@ public class CarRepositoryImpl implements CarRepository {
     @Override
     public List<Car> findCarsByYear(int year) {
         Session session = HibernateUtil.getSessionFactory().getCurrentSession();
-        CriteriaBuilder cb = session.getCriteriaBuilder();
-        CriteriaQuery<Car> cq = cb.createQuery(Car.class);
-        Root<Car> carRoot = cq.from(Car.class);
-
-        cq.select(carRoot)
-                .distinct(true)
-                .where(cb.equal(carRoot.get("year"), year));
-
-        return session.createQuery(cq).list();
+        return session.createQuery(
+                "SELECT DISTINCT c FROM Car c LEFT JOIN FETCH c.accidents WHERE c.year = :year",
+                Car.class).setParameter("year", year).list();
     }
 }
