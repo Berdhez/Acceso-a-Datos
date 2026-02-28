@@ -43,6 +43,6 @@ public class Person {
 
     @Override
     public String toString() {
-        return "Person{driverId='" + driverId + "', name='" + name + "', address='" + address + "'}";
+        return "Id: " + driverId + ", Nombre: " + name + ", Dirección: " + address ;
     }
 }

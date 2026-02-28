@@ -48,9 +48,12 @@ public class CarService {
         return executeInTransactionWithResult(session -> carRepository.findCarsWithoutPolicy());
     }
 
-    public List<Car> findCarsByAccidentLocationAndYear(String location, int year) {
-        return executeInTransactionWithResult(
-                session -> carRepository.findCarsByAccidentLocationAndYear(location, year));
+    public List<Car> findCarsByAccidentLocation(String location) {
+        return executeInTransactionWithResult(session -> carRepository.findCarsByAccidentLocation(location));
+    }
+
+    public List<Car> findCarsByYear(int year) {
+        return executeInTransactionWithResult(session -> carRepository.findCarsByYear(year));
     }
 
     public Optional<Person> findOwner(String driverId) {

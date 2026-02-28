@@ -23,47 +23,54 @@ public class CarMenu {
 
     private void printOptions() {
         System.out.println("\n--- Coches ---");
-        System.out.println("1. Crear");
+        System.out.println("1. Añadir");
         System.out.println("2. Listar");
         System.out.println("3. Borrar");
         System.out.println("4. Coches sin póliza");
-        System.out.println("5. Coches por localización de accidente y año");
+        System.out.println("5. Coches por localización de accidente");
+        System.out.println("6. Accidentes y coches por año de coche");
         System.out.println("0. Volver");
         System.out.print("Opción: ");
     }
 
     private boolean handleOption(String option) {
         switch (option) {
-            case "1" -> createCar();
+            case "1" -> addCarsLoop();
             case "2" -> listCars();
             case "3" -> deleteCar();
             case "4" -> listCarsWithoutPolicy();
-            case "5" -> listCarsByLocationAndYear();
-            case "0" -> { return false; }
+            case "5" -> listCarsByAccidentLocation();
+            case "6" -> listAccidentsAndCarsByYear();
+            case "0" -> {
+                return false;
+            }
             default -> System.out.println("Opción no válida.");
         }
         return true;
     }
 
-    private void createCar() {
-        System.out.print("ID de matrícula: ");
-        String id = scanner.nextLine().trim();
-        if (id.equals("0")) return;
+    private void addCarsLoop() {
+        while (true) {
+            System.out.print("ID de matrícula (0 para terminar): ");
+            String id = scanner.nextLine().trim();
+            if (id.equals("0"))
+                return;
 
-        System.out.print("Modelo: ");
-        String model = scanner.nextLine().trim();
-        System.out.print("Año: ");
-        int year = Integer.parseInt(scanner.nextLine().trim());
-        System.out.print("ID del propietario: ");
-        String ownerId = scanner.nextLine().trim();
+            System.out.print("Modelo: ");
+            String model = scanner.nextLine().trim();
+            System.out.print("Año: ");
+            int year = Integer.parseInt(scanner.nextLine().trim());
+            System.out.print("ID del propietario (PERSON): ");
+            String ownerId = scanner.nextLine().trim();
 
-        Optional<Person> owner = carService.findOwner(ownerId);
-        if (owner.isEmpty()) {
-            System.out.println("Propietario no encontrado.");
-            return;
+            Optional<Person> owner = carService.findOwner(ownerId);
+            if (owner.isEmpty()) {
+                System.out.println("Propietario no encontrado.");
+                continue;
+            }
+            carService.createCar(new Car(id, model, year, owner.get()));
+            System.out.println("Coche añadido.");
         }
-        carService.createCar(new Car(id, model, year, owner.get()));
-        System.out.println("Coche creado.");
     }
 
     private void listCars() {
@@ -96,17 +103,31 @@ public class CarMenu {
         cars.forEach(System.out::println);
     }
 
-    private void listCarsByLocationAndYear() {
+    private void listCarsByAccidentLocation() {
         System.out.print("Localización del accidente: ");
         String location = scanner.nextLine().trim();
-        System.out.print("Año del coche: ");
-        int year = Integer.parseInt(scanner.nextLine().trim());
-
-        List<Car> cars = carService.findCarsByAccidentLocationAndYear(location, year);
+        List<Car> cars = carService.findCarsByAccidentLocation(location);
         if (cars.isEmpty()) {
-            System.out.println("No se encontraron coches con esos criterios.");
+            System.out.println("No hay coches con accidente en esa localización.");
             return;
         }
         cars.forEach(System.out::println);
+    }
+
+    private void listAccidentsAndCarsByYear() {
+        System.out.print("Año del coche: ");
+        int year = Integer.parseInt(scanner.nextLine().trim());
+        List<Car> cars = carService.findCarsByYear(year);
+        if (cars.isEmpty()) {
+            System.out.println("No hay coches de ese año con accidentes.");
+            return;
+        }
+        cars.forEach(car -> {
+            System.out.println(car);
+            car.getAccidents()
+                    .stream()
+                    .sorted((a, b) -> a.getLocation().compareTo(b.getLocation()))
+                    .forEach(acc -> System.out.println("  -> " + acc));
+        });
     }
 }

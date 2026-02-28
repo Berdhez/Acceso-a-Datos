@@ -22,7 +22,7 @@ public class PersonMenu {
 
     private void printOptions() {
         System.out.println("\n--- Personas ---");
-        System.out.println("1. Crear");
+        System.out.println("1. Añadir");
         System.out.println("2. Listar");
         System.out.println("3. Borrar");
         System.out.println("4. Persona con más coches");
@@ -32,28 +32,33 @@ public class PersonMenu {
 
     private boolean handleOption(String option) {
         switch (option) {
-            case "1" -> createPerson();
+            case "1" -> addPersonsLoop();
             case "2" -> listPersons();
             case "3" -> deletePerson();
             case "4" -> showPersonWithMostCars();
-            case "0" -> { return false; }
+            case "0" -> {
+                return false;
+            }
             default -> System.out.println("Opción no válida.");
         }
         return true;
     }
 
-    private void createPerson() {
-        System.out.print("ID: ");
-        String id = scanner.nextLine().trim();
-        if (id.equals("0")) return;
+    private void addPersonsLoop() {
+        while (true) {
+            System.out.print("ID (0 para terminar): ");
+            String id = scanner.nextLine().trim();
+            if (id.equals("0"))
+                return;
 
-        System.out.print("Nombre: ");
-        String name = scanner.nextLine().trim();
-        System.out.print("Dirección: ");
-        String address = scanner.nextLine().trim();
+            System.out.print("Nombre: ");
+            String name = scanner.nextLine().trim();
+            System.out.print("Dirección: ");
+            String address = scanner.nextLine().trim();
 
-        personService.createPerson(new Person(id, name, address));
-        System.out.println("Persona creada.");
+            personService.createPerson(new Person(id, name, address));
+            System.out.println("Persona añadida.");
+        }
     }
 
     private void listPersons() {
@@ -79,8 +84,7 @@ public class PersonMenu {
     private void showPersonWithMostCars() {
         Optional<Person> person = personService.findPersonWithMostCars();
         person.ifPresentOrElse(
-            p -> System.out.println("Persona con más coches: " + p),
-            () -> System.out.println("No hay personas registradas.")
-        );
+                p -> System.out.println("Persona con más coches: " + p),
+                () -> System.out.println("No hay personas registradas."));
     }
 }

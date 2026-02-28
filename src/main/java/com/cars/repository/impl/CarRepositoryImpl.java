@@ -38,12 +38,11 @@ public class CarRepositoryImpl implements CarRepository {
     public List<Car> findCarsWithoutPolicy() {
         Session session = HibernateUtil.getSessionFactory().getCurrentSession();
         return session.createQuery(
-            "FROM Car c WHERE c.policy IS NULL", Car.class
-        ).list();
+                "FROM Car c WHERE c.policy IS NULL", Car.class).list();
     }
 
     @Override
-    public List<Car> findCarsByAccidentLocationAndYear(String location, int year) {
+    public List<Car> findCarsByAccidentLocation(String location) {
         Session session = HibernateUtil.getSessionFactory().getCurrentSession();
         CriteriaBuilder cb = session.getCriteriaBuilder();
         CriteriaQuery<Car> cq = cb.createQuery(Car.class);
@@ -51,11 +50,24 @@ public class CarRepositoryImpl implements CarRepository {
         Join<Object, Object> accidents = carRoot.join("accidents");
 
         cq.select(carRoot)
-          .where(
-              cb.equal(accidents.get("location"), location),
-              cb.equal(carRoot.get("year"), year)
-          )
-          .orderBy(cb.asc(accidents.get("location")));
+                .distinct(true)
+                .where(cb.equal(accidents.get("location"), location));
+
+        return session.createQuery(cq).list();
+    }
+
+    @Override
+    public List<Car> findCarsByYear(int year) {
+        Session session = HibernateUtil.getSessionFactory().getCurrentSession();
+        CriteriaBuilder cb = session.getCriteriaBuilder();
+        CriteriaQuery<Car> cq = cb.createQuery(Car.class);
+        Root<Car> carRoot = cq.from(Car.class);
+        Join<Object, Object> accidents = carRoot.join("accidents", JoinType.LEFT);
+
+        cq.select(carRoot)
+                .distinct(true)
+                .where(cb.equal(carRoot.get("year"), year))
+                .orderBy(cb.asc(accidents.get("location")));
 
         return session.createQuery(cq).list();
     }

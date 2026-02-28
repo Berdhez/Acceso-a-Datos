@@ -6,9 +6,16 @@ import java.util.Optional;
 
 public interface CarRepository {
     void save(Car car);
+
     Optional<Car> findById(String licenseId);
+
     List<Car> findAll();
+
     void delete(Car car);
+
     List<Car> findCarsWithoutPolicy();
-    List<Car> findCarsByAccidentLocationAndYear(String location, int year);
+
+    List<Car> findCarsByAccidentLocation(String location);
+
+    List<Car> findCarsByYear(int year);
 }

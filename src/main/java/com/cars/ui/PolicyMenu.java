@@ -23,7 +23,7 @@ public class PolicyMenu {
 
     private void printOptions() {
         System.out.println("\n--- Pólizas ---");
-        System.out.println("1. Crear");
+        System.out.println("1. Añadir");
         System.out.println("2. Listar");
         System.out.println("3. Borrar");
         System.out.println("0. Volver");
@@ -32,30 +32,35 @@ public class PolicyMenu {
 
     private boolean handleOption(String option) {
         switch (option) {
-            case "1" -> createPolicy();
+            case "1" -> addPoliciesLoop();
             case "2" -> listPolicies();
             case "3" -> deletePolicy();
-            case "0" -> { return false; }
+            case "0" -> {
+                return false;
+            }
             default -> System.out.println("Opción no válida.");
         }
         return true;
     }
 
-    private void createPolicy() {
-        System.out.print("ID de póliza: ");
-        String id = scanner.nextLine().trim();
-        if (id.equals("0")) return;
+    private void addPoliciesLoop() {
+        while (true) {
+            System.out.print("ID de póliza (0 para terminar): ");
+            String id = scanner.nextLine().trim();
+            if (id.equals("0"))
+                return;
 
-        System.out.print("ID del coche: ");
-        String carId = scanner.nextLine().trim();
+            System.out.print("ID del coche (CAR): ");
+            String carId = scanner.nextLine().trim();
 
-        Optional<Car> car = policyService.findCarById(carId);
-        if (car.isEmpty()) {
-            System.out.println("Coche no encontrado.");
-            return;
+            Optional<Car> car = policyService.findCarById(carId);
+            if (car.isEmpty()) {
+                System.out.println("Coche no encontrado.");
+                continue;
+            }
+            policyService.createPolicy(new Policy(id, car.get()));
+            System.out.println("Póliza añadida.");
         }
-        policyService.createPolicy(new Policy(id, car.get()));
-        System.out.println("Póliza creada.");
     }
 
     private void listPolicies() {

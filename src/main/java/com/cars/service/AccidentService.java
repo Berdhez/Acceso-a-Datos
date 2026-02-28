@@ -2,8 +2,14 @@ package com.cars.service;
 
 import com.cars.config.HibernateUtil;
 import com.cars.model.Accident;
+import com.cars.model.Car;
 import com.cars.repository.AccidentRepository;
+import com.cars.repository.CarRepository;
 import com.cars.repository.impl.AccidentRepositoryImpl;
+import com.cars.repository.impl.CarRepositoryImpl;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import java.util.List;
@@ -12,9 +18,22 @@ import java.util.Optional;
 public class AccidentService {
 
     private final AccidentRepository accidentRepository = new AccidentRepositoryImpl();
+    private final CarRepository carRepository = new CarRepositoryImpl();
 
     public void createAccident(Accident accident) {
         executeInTransaction(session -> accidentRepository.save(accident));
+    }
+
+    public boolean createAccidentForCar(Accident accident, String carId) {
+        return executeInTransactionWithResult(session -> {
+            accidentRepository.save(accident);
+            Optional<Car> car = carRepository.findById(carId);
+            if (car.isPresent()) {
+                car.get().getAccidents().add(accident);
+                return true;
+            }
+            return false;
+        });
     }
 
     public Optional<Accident> findById(String reportNumber) {
