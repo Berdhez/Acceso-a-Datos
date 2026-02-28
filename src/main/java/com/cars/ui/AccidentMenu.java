@@ -90,6 +90,11 @@ public class AccidentMenu {
     }
 
     private void filterByLocation() {
+        System.out.println("Localizaciones disponibles:");
+        accidentService.findAll().stream()
+                .map(a -> a.getLocation())
+                .distinct()
+                .forEach(System.out::println);
         System.out.print("Localización: ");
         String location = scanner.nextLine().trim();
         List<Accident> accidents = accidentService.findByLocation(location);
