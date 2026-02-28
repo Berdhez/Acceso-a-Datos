@@ -2,6 +2,7 @@ package com.cars.ui;
 
 import com.cars.model.Car;
 import com.cars.model.Person;
+import com.cars.service.AccidentService;
 import com.cars.service.CarService;
 import com.cars.service.PersonService;
 import java.util.List;
@@ -12,6 +13,7 @@ public class CarMenu {
 
     private final CarService carService = new CarService();
     private final PersonService personService = new PersonService();
+    private final AccidentService accidentService = new AccidentService();
     private final Scanner scanner = new Scanner(System.in);
 
     public void show() {
@@ -37,7 +39,7 @@ public class CarMenu {
 
     private boolean handleOption(String option) {
         switch (option) {
-            case "1" -> addCarsLoop();
+            case "1" -> addCars();
             case "2" -> listCars();
             case "3" -> deleteCar();
             case "4" -> listCarsWithoutPolicy();
@@ -51,9 +53,9 @@ public class CarMenu {
         return true;
     }
 
-    private void addCarsLoop() {
+    private void addCars() {
         while (true) {
-            System.out.print("Introduzca ID (0 para terminar): ");
+            System.out.print("Introduzca ID del coche (o pulse 0 para terminar): ");
             String id = scanner.nextLine().trim();
             if (id.equals("0"))
                 return;
@@ -62,9 +64,9 @@ public class CarMenu {
             String model = scanner.nextLine().trim();
             int year = readInt("Año: ");
 
+            System.out.println("Introduce el ID de su propietario: ");
             System.out.println("Personas disponibles:");
             personService.findAll().forEach(System.out::println);
-            System.out.print("ID del propietario (PERSON): ");
             String ownerId = scanner.nextLine().trim();
 
             Optional<Person> owner = carService.findOwner(ownerId);
@@ -108,6 +110,11 @@ public class CarMenu {
     }
 
     private void listCarsByAccidentLocation() {
+        System.out.println("Localizaciones disponibles:");
+        accidentService.findAll().stream()
+                .map(a -> a.getLocation())
+                .distinct()
+                .forEach(System.out::println);
         System.out.print("Localización del accidente: ");
         String location = scanner.nextLine().trim();
         List<Car> cars = carService.findCarsByAccidentLocation(location);
@@ -140,7 +147,7 @@ public class CarMenu {
             try {
                 return Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
-                System.out.println("Introduce un número válido.");
+                System.out.println("Introduce un número entero.");
             }
         }
     }
