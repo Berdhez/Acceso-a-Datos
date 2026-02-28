@@ -2,6 +2,7 @@ package com.cars.ui;
 
 import com.cars.model.Car;
 import com.cars.model.Policy;
+import com.cars.service.CarService;
 import com.cars.service.PolicyService;
 import java.util.List;
 import java.util.Optional;
@@ -10,6 +11,7 @@ import java.util.Scanner;
 public class PolicyMenu {
 
     private final PolicyService policyService = new PolicyService();
+    private final CarService carService = new CarService();
     private final Scanner scanner = new Scanner(System.in);
 
     public void show() {
@@ -50,6 +52,8 @@ public class PolicyMenu {
             if (id.equals("0"))
                 return;
 
+            System.out.println("Coches disponibles:");
+            carService.findAll().forEach(System.out::println);
             System.out.print("ID del coche (CAR): ");
             String carId = scanner.nextLine().trim();
 

@@ -2,12 +2,14 @@ package com.cars.ui;
 
 import com.cars.model.Accident;
 import com.cars.service.AccidentService;
+import com.cars.service.CarService;
 import java.util.List;
 import java.util.Scanner;
 
 public class AccidentMenu {
 
     private final AccidentService accidentService = new AccidentService();
+    private final CarService carService = new CarService();
     private final Scanner scanner = new Scanner(System.in);
 
     public void show() {
@@ -52,6 +54,9 @@ public class AccidentMenu {
 
             System.out.print("Localización: ");
             String location = scanner.nextLine().trim();
+
+            System.out.println("Coches disponibles:");
+            carService.findAll().forEach(System.out::println);
             System.out.print("ID del coche implicado (CAR): ");
             String carId = scanner.nextLine().trim();
 

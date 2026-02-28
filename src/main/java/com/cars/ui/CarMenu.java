@@ -3,6 +3,7 @@ package com.cars.ui;
 import com.cars.model.Car;
 import com.cars.model.Person;
 import com.cars.service.CarService;
+import com.cars.service.PersonService;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -10,6 +11,7 @@ import java.util.Scanner;
 public class CarMenu {
 
     private final CarService carService = new CarService();
+    private final PersonService personService = new PersonService();
     private final Scanner scanner = new Scanner(System.in);
 
     public void show() {
@@ -60,6 +62,9 @@ public class CarMenu {
             String model = scanner.nextLine().trim();
             System.out.print("Año: ");
             int year = Integer.parseInt(scanner.nextLine().trim());
+
+            System.out.println("Personas disponibles:");
+            personService.findAll().forEach(System.out::println);
             System.out.print("ID del propietario (PERSON): ");
             String ownerId = scanner.nextLine().trim();
 
