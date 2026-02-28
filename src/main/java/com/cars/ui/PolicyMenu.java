@@ -62,8 +62,12 @@ public class PolicyMenu {
                 System.out.println("Coche no encontrado.");
                 continue;
             }
-            policyService.createPolicy(new Policy(id, car.get()));
-            System.out.println("Póliza añadida.");
+            try {
+                policyService.createPolicy(new Policy(id, car.get()));
+                System.out.println("Póliza añadida.");
+            } catch (IllegalStateException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
         }
     }
 

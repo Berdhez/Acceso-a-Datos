@@ -36,6 +36,6 @@ public class Accident {
 
     @Override
     public String toString() {
-        return "Report Number: " + reportNumber + ", location: " + location;
+        return "Número de reporte: " + reportNumber + ", Lugar: " + location;
     }
 }

@@ -18,7 +18,13 @@ public class PolicyService {
     private final CarRepository carRepository = new CarRepositoryImpl();
 
     public void createPolicy(Policy policy) {
-        executeInTransaction(session -> policyRepository.save(policy));
+        executeInTransaction(session -> {
+            if (policy.getCar().getPolicy() != null) {
+                throw new IllegalStateException(
+                        "El coche " + policy.getCar().getLicenseId() + " ya tiene una póliza asignada.");
+            }
+            policyRepository.save(policy);
+        });
     }
 
     public Optional<Policy> findById(String policyId) {
