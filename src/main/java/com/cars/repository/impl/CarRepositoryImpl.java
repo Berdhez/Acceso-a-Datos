@@ -62,12 +62,10 @@ public class CarRepositoryImpl implements CarRepository {
         CriteriaBuilder cb = session.getCriteriaBuilder();
         CriteriaQuery<Car> cq = cb.createQuery(Car.class);
         Root<Car> carRoot = cq.from(Car.class);
-        Join<Object, Object> accidents = carRoot.join("accidents", JoinType.LEFT);
 
         cq.select(carRoot)
                 .distinct(true)
-                .where(cb.equal(carRoot.get("year"), year))
-                .orderBy(cb.asc(accidents.get("location")));
+                .where(cb.equal(carRoot.get("year"), year));
 
         return session.createQuery(cq).list();
     }

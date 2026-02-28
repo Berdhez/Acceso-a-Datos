@@ -126,6 +126,12 @@ public class CarMenu {
     }
 
     private void listAccidentsAndCarsByYear() {
+        System.out.println("Años disponibles:");
+        carService.findAll().stream()
+                .map(c -> c.getYear())
+                .distinct()
+                .sorted()
+                .forEach(System.out::println);
         int year = readInt("Año del coche: ");
         List<Car> cars = carService.findCarsByYear(year);
         if (cars.isEmpty()) {

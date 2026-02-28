@@ -33,7 +33,7 @@ public class AccidentMenu {
 
     private boolean handleOption(String option) {
         switch (option) {
-            case "1" -> addAccidentsLoop();
+            case "1" -> addAccidents();
             case "2" -> listAccidents();
             case "3" -> deleteAccident();
             case "4" -> filterByLocation();
@@ -45,7 +45,7 @@ public class AccidentMenu {
         return true;
     }
 
-    private void addAccidentsLoop() {
+    private void addAccidents() {
         while (true) {
             System.out.print("Número de atestado (0 para terminar): ");
             String id = scanner.nextLine().trim();

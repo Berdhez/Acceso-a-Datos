@@ -34,7 +34,7 @@ public class PolicyMenu {
 
     private boolean handleOption(String option) {
         switch (option) {
-            case "1" -> addPoliciesLoop();
+            case "1" -> addPolicies();
             case "2" -> listPolicies();
             case "3" -> deletePolicy();
             case "0" -> {
@@ -45,7 +45,7 @@ public class PolicyMenu {
         return true;
     }
 
-    private void addPoliciesLoop() {
+    private void addPolicies() {
         while (true) {
             System.out.print("ID de póliza (0 para terminar): ");
             String id = scanner.nextLine().trim();

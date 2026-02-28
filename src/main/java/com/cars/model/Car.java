@@ -62,7 +62,7 @@ public class Car {
 
     @Override
     public String toString() {
-        return "Car{licenseId='" + licenseId + "', model='" + model + "', year=" + year
-                + ", ownerId='" + (owner != null ? owner.getDriverId() : "null") + "'}";
+        return "licenseId: " + licenseId + ", modelo: " + model + ", Año: " + year
+                + ", Propietario: " + (owner != null ? owner.getDriverId() : "null");
     }
 }

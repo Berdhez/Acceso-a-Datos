@@ -32,7 +32,7 @@ public class PersonMenu {
 
     private boolean handleOption(String option) {
         switch (option) {
-            case "1" -> addPersonsLoop();
+            case "1" -> addPersons();
             case "2" -> listPersons();
             case "3" -> deletePerson();
             case "4" -> showPersonWithMostCars();
@@ -44,9 +44,9 @@ public class PersonMenu {
         return true;
     }
 
-    private void addPersonsLoop() {
+    private void addPersons() {
         while (true) {
-            System.out.print("ID (0 para terminar): ");
+            System.out.print("Introduzca ID (0 para terminar): ");
             String id = scanner.nextLine().trim();
             if (id.equals("0"))
                 return;
