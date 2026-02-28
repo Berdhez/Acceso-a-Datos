@@ -52,8 +52,8 @@ public class PolicyMenu {
             if (id.equals("0"))
                 return;
 
-            System.out.println("Coches disponibles:");
-            carService.findAll().forEach(System.out::println);
+            System.out.println("Coches sin póliza:");
+            carService.findCarsWithoutPolicy().forEach(System.out::println);
             System.out.print("ID del coche (CAR): ");
             String carId = scanner.nextLine().trim();
 
