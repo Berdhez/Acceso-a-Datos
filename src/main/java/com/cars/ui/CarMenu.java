@@ -53,15 +53,14 @@ public class CarMenu {
 
     private void addCarsLoop() {
         while (true) {
-            System.out.print("ID de matrícula (0 para terminar): ");
+            System.out.print("Introduzca ID (0 para terminar): ");
             String id = scanner.nextLine().trim();
             if (id.equals("0"))
                 return;
 
             System.out.print("Modelo: ");
             String model = scanner.nextLine().trim();
-            System.out.print("Año: ");
-            int year = Integer.parseInt(scanner.nextLine().trim());
+            int year = readInt("Año: ");
 
             System.out.println("Personas disponibles:");
             personService.findAll().forEach(System.out::println);
@@ -120,8 +119,7 @@ public class CarMenu {
     }
 
     private void listAccidentsAndCarsByYear() {
-        System.out.print("Año del coche: ");
-        int year = Integer.parseInt(scanner.nextLine().trim());
+        int year = readInt("Año del coche: ");
         List<Car> cars = carService.findCarsByYear(year);
         if (cars.isEmpty()) {
             System.out.println("No hay coches de ese año con accidentes.");
@@ -134,5 +132,16 @@ public class CarMenu {
                     .sorted((a, b) -> a.getLocation().compareTo(b.getLocation()))
                     .forEach(acc -> System.out.println("  -> " + acc));
         });
+    }
+
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Introduce un número válido.");
+            }
+        }
     }
 }
